@@ -27,3 +27,6 @@ jobs:
 
       - name: Check that the README gallery is up to date
         run: python scripts/build_gallery.py --check
+
+      - name: Generate the website content
+        run: python scripts/build_site.py

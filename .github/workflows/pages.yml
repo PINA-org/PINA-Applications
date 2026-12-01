@@ -17,6 +17,10 @@ concurrency:
 jobs:
   build:
     name: Build gallery
+    # GitHub Pages is only available for public repositories (or paid plans),
+    # so the site is built and deployed once the repository is public. The
+    # generated content is validated on every push by the Gallery workflow.
+    if: github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +50,9 @@ jobs:
         working-directory: site
 
       - uses: actions/configure-pages@v5
+        with:
+          # First run after the repository becomes public: enable Pages.
+          enablement: true
 
       - uses: actions/upload-pages-artifact@v3
         with:
