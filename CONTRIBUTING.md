@@ -43,6 +43,7 @@ before writing code.
 ```text
 applications/my-application/
 ├── README.md            # required
+├── site.md              # optional: page shown on the website
 ├── app.py               # or notebook.ipynb, or a package...
 ├── requirements.txt     # your environment
 └── assets/preview.png   # card image + figures used by the README
@@ -121,6 +122,36 @@ Known limitations, ideas for extensions, differences from the original paper.
 The [generative-model-shapes application](applications/generative-model-shapes/README.md)
 is a complete example of this structure.
 
+### Website page (optional)
+
+The README is what readers see on GitHub; the website can show something
+shorter and more visual. Add a `site.md` next to the README and it becomes the
+application page on the gallery site — if the file is absent, the README is
+rendered instead. A typical `site.md` is one screen long: a teaser image, the
+idea in a few lines, the PINA components used, the headline result, and a link
+to the full write-up.
+
+```markdown
+---
+title: My Advanced Application          # optional, defaults to the README title
+description: One line shown in the browser tab and in search results.
+---
+
+Learn **something useful** from data, in one screen.
+
+![Teaser](assets/preview.png)
+
+## PINA components
+
+- `pina.model.block.PODBlock` — ...
+- custom `pina.SupervisedSingleModelSolver` — ...
+
+[Read the full write-up](README.md) · [`app.py`](app.py)
+```
+
+Relative images and links work as in the README: images are bundled into the
+site, links to files (including `README.md`) open on GitHub.
+
 ## Step 2 — Fill the metadata
 
 | Field | Required | Type | Meaning |
@@ -165,6 +196,9 @@ fields are rejected so that typos surface immediately.
 python scripts/gallery.py                # list and validate every application
 python scripts/build_gallery.py          # regenerate gallery.md + README gallery
 python scripts/build_gallery.py --check  # what CI runs
+
+python scripts/build_site.py             # regenerate the website content
+cd site && npm install && npm run dev    # preview it (optional)
 ```
 
 Both scripts are standard-library only: no installation needed. They produce
@@ -179,6 +213,7 @@ Then open a pull request using the template. A reviewer will check:
 - [ ] the README explains problem, method and results, and shows how to run it;
 - [ ] the code runs from a clean environment created from the declared files;
 - [ ] metadata is valid and the gallery is regenerated;
+- [ ] the optional `site.md` (if present) makes a good one-page summary;
 - [ ] no datasets, checkpoints, logs or large binaries are committed;
 - [ ] the application is advanced and does not duplicate a PINA tutorial.
 

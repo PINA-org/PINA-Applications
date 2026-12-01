@@ -5,6 +5,7 @@ Standard library only: contributors and CI need no installation to run it.
     python scripts/gallery.py            # list applications and validate them
     python scripts/build_gallery.py            # regenerate gallery.md + README
     python scripts/build_gallery.py --check    # CI: is the gallery up to date?
+    python scripts/build_site.py               # regenerate the VitePress content
 
 Each application lives in ``applications/<slug>/`` and *must* contain a
 ``README.md`` starting with a YAML front-matter block::

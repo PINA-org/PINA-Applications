@@ -1,0 +1,106 @@
+/*
+ * Gallery layout: a responsive card grid on the landing page, plus the small
+ * touches that keep the rest of the site minimal.
+ */
+
+/* The landing page uses the full content width so the cards can form a grid. */
+.VPDoc:has(.app-grid):not(.has-sidebar) .container {
+  max-width: 1240px;
+}
+
+.VPDoc:has(.app-grid):not(.has-sidebar) .content {
+  max-width: 1140px;
+}
+
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0;
+}
+
+.app-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.app-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--vp-c-brand-1);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Undo the documentation link styling inside the cards. */
+.vp-doc .app-card {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: none;
+}
+
+.vp-doc .app-card .app-card__title {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+.vp-doc .app-card:hover .app-card__title {
+  color: var(--vp-c-brand-1);
+}
+
+.vp-doc .app-card .app-card__summary,
+.vp-doc .app-card .app-card__meta {
+  color: var(--vp-c-text-2);
+  text-decoration: none;
+}
+
+.app-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
+  background: #fff;
+}
+
+.app-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.95rem 1.1rem 1.15rem;
+}
+
+.app-card__title {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+.app-card__summary {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--vp-c-text-2);
+}
+
+.app-card__meta {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--vp-c-text-3);
+}
+
+/* Keep application pages as a single readable column. */
+.vp-doc .app-source {
+  margin: 0.25rem 0 1.5rem;
+  font-size: 0.9rem;
+  color: var(--vp-c-text-2);
+}
