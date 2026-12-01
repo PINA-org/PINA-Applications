@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Application artefacts (models, datasets, logs produced by running an app)
+applications/*/outputs/
+applications/*/*.pt
+applications/*/*.ckpt
+applications/*/checkpoints/
+applications/*/lightning_logs/
+applications/*/logs/

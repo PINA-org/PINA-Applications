@@ -1,0 +1,9 @@
+# Everything in the gallery is reviewed by the PINA maintainers.
+*                        @PINA-org/pina-maintainers
+
+# Repository infrastructure
+/.github/                @PINA-org/pina-committee
+/README.md               @PINA-org/pina-committee
+/CONTRIBUTING.md         @PINA-org/pina-committee
+/scripts/                @PINA-org/pina-committee
+/LICENSE                 @PINA-org/pina-committee
