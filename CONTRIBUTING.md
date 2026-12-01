@@ -162,14 +162,17 @@ fields are rejected so that typos surface immediately.
 ## Step 3 — Regenerate the gallery and open a pull request
 
 ```bash
-python scripts/gallery.py             # list and validate every application
-python scripts/build_readme.py        # regenerate the README gallery
-python scripts/build_readme.py --check  # what CI runs
+python scripts/gallery.py                # list and validate every application
+python scripts/build_gallery.py          # regenerate gallery.md + README gallery
+python scripts/build_gallery.py --check  # what CI runs
 ```
 
-Both scripts are standard-library only: no installation needed. Commit the
-regenerated `README.md` (the part between `<!-- GALLERY:START -->` and
-`<!-- GALLERY:END -->` is generated — do not edit it by hand).
+Both scripts are standard-library only: no installation needed. They produce
+two generated artefacts: `gallery.md` (the card gallery) and the region of
+`README.md` between `<!-- GALLERY:START -->` and `<!-- GALLERY:END -->`, which
+is an import of `gallery.md` (GitHub has no include directive). Never edit
+either of them by hand — the rest of `README.md` is yours to edit freely.
+Commit both files in your pull request.
 
 Then open a pull request using the template. A reviewer will check:
 

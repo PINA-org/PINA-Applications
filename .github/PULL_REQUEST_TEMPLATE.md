@@ -14,8 +14,8 @@
       `environment.yml`, …); no repository-level dependencies were added
 - [ ] No cross-imports with other applications, no datasets/checkpoints/logs
       committed
-- [ ] `python scripts/build_readme.py` was run and the regenerated `README.md`
-      is included in the PR
+- [ ] `python scripts/build_gallery.py` was run and the regenerated
+      `gallery.md` and `README.md` are included in the PR
 - [ ] The application is advanced (not a tutorial or an API example) and it is
       linked to the relevant publication/dataset when one exists
 

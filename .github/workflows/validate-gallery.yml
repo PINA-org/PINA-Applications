@@ -26,4 +26,4 @@ jobs:
         run: python scripts/gallery.py
 
       - name: Check that the README gallery is up to date
-        run: python scripts/build_readme.py --check
+        run: python scripts/build_gallery.py --check
