@@ -1,0 +1,66 @@
+name: Propose an application
+description: Suggest an advanced PINA application for the gallery
+title: "[Application] "
+labels: ["application-idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an application! The gallery showcases *advanced*
+        use of PINA — see [CONTRIBUTING.md](https://github.com/PINA-org/PINA-Applications/blob/main/CONTRIBUTING.md)
+        for the quality bar. Tutorials belong to the PINA documentation instead.
+
+  - type: input
+    id: title
+    attributes:
+      label: Application title
+      placeholder: Generative Model Learning of Shapes
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Physics-Informed Neural Networks
+        - Neural Operator Learning
+        - Supervised Learning
+        - Generative Modeling
+        - Inverse Problems
+        - Reduced Order Modeling
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Which physical/engineering/research problem does it solve? Is there a paper or a dataset?
+    validations:
+      required: true
+
+  - type: textarea
+    id: method
+    attributes:
+      label: The method and the PINA components involved
+      description: Which custom models, losses, solvers or pipelines does it need?
+    validations:
+      required: true
+
+  - type: textarea
+    id: advanced
+    attributes:
+      label: Why is it advanced?
+      description: What makes it more than a tutorial? (custom components, non-obvious engineering, real data, results)
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Are you willing to contribute the code?
+      options:
+        - label: Yes, I can open a pull request with a self-contained application folder
+        - label: I can provide the code but would need help packaging it
+        - label: No, I am only suggesting the idea

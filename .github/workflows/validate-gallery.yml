@@ -1,0 +1,32 @@
+name: Gallery
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gallery:
+    name: Validate applications
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The scripts are standard-library only on purpose: validating the gallery
+      # must never require installing anything (every application has its own
+      # software stack).
+      - name: Validate application folders
+        run: python scripts/gallery.py
+
+      - name: Check that the README gallery is up to date
+        run: python scripts/build_gallery.py --check
+
+      - name: Generate the website content
+        run: python scripts/build_site.py

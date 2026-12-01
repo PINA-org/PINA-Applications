@@ -1,0 +1,70 @@
+name: Website
+
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build gallery
+    # GitHub Pages is only available for public repositories (or paid plans),
+    # so the site is built and deployed once the repository is public. The
+    # generated content is validated on every push by the Gallery workflow.
+    if: github.event.repository.visibility == 'public'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Validate the applications and generate site/index.md + the app pages.
+      - name: Generate site content
+        run: |
+          python scripts/gallery.py
+          python scripts/build_site.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install VitePress
+        run: npm ci
+        working-directory: site
+
+      - name: Build with VitePress
+        run: npm run build
+        working-directory: site
+
+      - uses: actions/configure-pages@v5
+        with:
+          # First run after the repository becomes public: enable Pages.
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/.vitepress/dist
+
+  deploy:
+    name: Deploy gallery
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

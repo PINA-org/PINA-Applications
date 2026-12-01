@@ -1,0 +1,16 @@
+{
+  "name": "pina-applications-site",
+  "private": true,
+  "description": "Static gallery of PINA applications (VitePress)",
+  "scripts": {
+    "predev": "python3 ../scripts/build_site.py",
+    "dev": "vitepress dev",
+    "prebuild": "python3 ../scripts/build_site.py",
+    "build": "vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4",
+    "markdown-it-mathjax3": "^4.3.2"
+  }
+}
