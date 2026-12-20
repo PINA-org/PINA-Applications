@@ -39,9 +39,9 @@ applications, one page each.
 <a href="applications/generative-model-shapes/README.md"><img src="applications/generative-model-shapes/assets/preview.png" alt="Generative Model Learning of Shapes" width="100%"></a>
 
 <h3><a href="applications/generative-model-shapes/README.md">Generative Model Learning of Shapes</a></h3>
-<sub><b>Generative Modeling</b> &middot; geometry &middot; autoencoder, Sinkhorn divergence, POD, latent space</sub>
+<sub><b>Generative Modeling</b> &middot; geometry &middot; autoencoder, Sinkhorn divergence, POD, latent space, linear constraints, free-form deformation</sub>
 
-Learns the distribution of 2D shapes with a POD autoencoder whose latent space is matched to a Gaussian prior by a debiased Sinkhorn divergence, so new shapes can be sampled in one shot.
+Learns the distribution of deformed Stanford bunnies with a POD autoencoder whose latent space is matched to a Gaussian prior by a debiased Sinkhorn divergence; every sample keeps the base and barycenter of the data exactly.
 
 <sub><a href="applications/generative-model-shapes/app.py">Python</a> &middot; <a href="applications/generative-model-shapes/tutorial.ipynb">Notebook</a> &middot; <a href="applications/generative-model-shapes/requirements.txt">Environment</a> &middot; <a href="https://colab.research.google.com/github/PINA-org/PINA-Applications/blob/master/applications/generative-model-shapes/tutorial.ipynb">Open in Colab</a> &middot; <a href="https://arxiv.org/abs/2308.03662">Paper</a></sub>
 </td>

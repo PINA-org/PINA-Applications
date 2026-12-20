@@ -1,2 +1,5 @@
 pina-mathlab>=0.3,<0.4
 matplotlib>=3.8
+numpy
+vtk
+smithers @ git+https://github.com/mathLab/Smithers.git
