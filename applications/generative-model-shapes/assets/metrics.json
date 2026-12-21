@@ -1,0 +1,18 @@
+{
+  "spread_data_mean": 0.030629301250831548,
+  "spread_data_std": 0.006282089614934662,
+  "spread_generated_mean": 0.023154823002060308,
+  "spread_generated_std": 0.004100785646679732,
+  "nearest_data_mean": 0.020388713198887302,
+  "nearest_generated_mean": 0.015479822390261813,
+  "hull_gap_mean": 0.003886305065595648,
+  "base_error_data": 0.0,
+  "barycenter_error_data": 3.6528069458086065e-10,
+  "base_error_raw": 1.9222497940063477e-06,
+  "barycenter_error_raw": 3.650090785178861e-10,
+  "base_error_generated": 1.5050172805786133e-06,
+  "barycenter_error_generated": 3.6279196313770967e-10,
+  "train_seconds": 1824.5952085359968,
+  "n_shapes": 600.0,
+  "projected": 1.0
+}
