@@ -25,6 +25,10 @@ Method inspired by:
 * https://arxiv.org/abs/2308.03662
 * https://arxiv.org/abs/1810.01118
 
+and adopted in 
+
+* https://arxiv.org/abs/2609.32373.
+
 Original prototype: https://github.com/PINA-org/PINA/pull/773
 
 Usage
