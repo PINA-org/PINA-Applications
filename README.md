@@ -43,7 +43,7 @@ applications, one page each.
 
 Learns the distribution of deformed Stanford bunnies with a POD autoencoder whose latent space is matched to a Gaussian prior by a debiased Sinkhorn divergence; every sample keeps the base and barycenter of the data exactly.
 
-<sub><a href="applications/generative-model-shapes/app.py">Python</a> &middot; <a href="applications/generative-model-shapes/tutorial.ipynb">Notebook</a> &middot; <a href="applications/generative-model-shapes/requirements.txt">Environment</a> &middot; <a href="https://colab.research.google.com/github/PINA-org/PINA-Applications/blob/master/applications/generative-model-shapes/tutorial.ipynb">Open in Colab</a> &middot; <a href="https://arxiv.org/abs/2308.03662">Paper</a></sub>
+<sub><a href="applications/generative-model-shapes/app.py">Python</a> &middot; <a href="applications/generative-model-shapes/tutorial.ipynb">Notebook</a> &middot; <a href="applications/generative-model-shapes/requirements.txt">Environment</a> &middot; <a href="https://colab.research.google.com/github/PINA-org/PINA-Applications/blob/master/applications/generative-model-shapes/tutorial.ipynb">Open in Colab</a> &middot; <a href="https://arxiv.org/abs/2609.32373">Paper</a></sub>
 </td>
 <td width="50%" valign="top"></td>
 </tr>
